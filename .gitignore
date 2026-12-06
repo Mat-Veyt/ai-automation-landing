@@ -1,0 +1,19 @@
+# Исходники и рабочие файлы — не публикуются
+Reference.png
+Mat_profilepic_8.png
+.capture.json
+
+# Системное
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# Редакторы и ОС
+.vscode/
+.idea/
+node_modules/
+
+# Секреты
+.env
+.env.*
+*.log
