@@ -70,6 +70,8 @@ body {
 }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
+.lede a { color: var(--ink); text-decoration-color: var(--border-strong); text-underline-offset: 4px; }
+.lede a:hover { text-decoration-color: var(--ink); }
 button { font: inherit; color: inherit; }
 ::selection { background: var(--accent); color: var(--accent-ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
@@ -215,7 +217,7 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
 
 /* services */
 .svc-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
-.svc { grid-column: span 6; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: clamp(24px, 3vw, 38px); display: grid; grid-template-rows: auto auto 1fr auto; gap: 22px; min-height: 320px; position: relative; overflow: hidden; transition: border-color 200ms var(--ease), background-color 200ms var(--ease); }
+.svc { grid-column: span 6; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: clamp(24px, 3vw, 38px); display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 18px; min-height: 320px; position: relative; overflow: hidden; transition: border-color 200ms var(--ease), background-color 200ms var(--ease); }
 .svc:first-child { grid-column: span 7; }
 .svc:nth-child(2) { grid-column: span 5; }
 .svc:nth-child(3) { grid-column: span 5; }
@@ -230,6 +232,10 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
 .svc-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); font-size: calc(13px * var(--scale)); font-weight: 500; letter-spacing: .02em; color: var(--ink-soft); transition: border-color 150ms var(--ease), color 150ms var(--ease); }
 .tag:hover { border-color: var(--ink); color: var(--ink); }
+.svc-terms { color: var(--ink-soft); font-size: calc(15px * var(--scale)); line-height: 1.5; padding-top: 14px; border-top: 1px solid var(--border); }
+.svc-terms b { color: var(--ink); font-weight: 600; }
+.svc-wide { grid-column: 1 / -1; min-height: 0; grid-template-rows: auto auto auto auto auto; }
+.svc-wide h3, .svc-wide p { max-width: none; }
 
 /* process */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border-strong); }
@@ -251,6 +257,7 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
 .case-kv dt { font-size: calc(12px * var(--scale)); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 5px; }
 .case-kv dd { color: var(--ink-soft); font-size: calc(16px * var(--scale)); line-height: 1.55; }
 .case-kv dd b { color: var(--ink); font-weight: 600; }
+.case-left .work-link { margin-top: 22px; }
 .case-right { display: grid; gap: 22px; align-content: start; }
 .diag { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: clamp(18px, 2.4vw, 28px); overflow: hidden; }
 .diag-title { font-size: calc(12px * var(--scale)); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 16px; }
@@ -303,7 +310,6 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
 .work:hover .work-link svg { transform: translate(3px, -3px); }
 .work-status { display: inline-flex; align-items: center; gap: 8px; }
 .work-status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-.work-status.offline::before { background: var(--muted); }
 
 /* stack */
 .stack { display: flex; flex-wrap: wrap; gap: 10px; max-width: 900px; }
@@ -323,19 +329,6 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
 .acc .acc-body { padding: 0 0 26px 0; color: var(--ink-soft); font-size: calc(17px * var(--scale)); max-width: 62ch; line-height: 1.6; }
 .quote-line { margin-top: clamp(48px, 7vw, 88px); font-family: var(--font-serif); font-style: italic; font-size: calc(clamp(24px, 3vw, 38px) * var(--scale)); line-height: 1.25; letter-spacing: -.01em; max-width: 26ch; text-indent: -.42em; }
 .quote-line b { font-weight: 400; color: var(--muted); display: block; margin-top: 14px; font-family: var(--font-display); font-style: normal; font-size: calc(15px * var(--scale)); letter-spacing: .06em; text-transform: uppercase; text-indent: 0; }
-
-/* reviews on paper */
-.reviews { background: var(--paper); color: var(--paper-ink); }
-.reviews .eyebrow, .reviews .stat span { color: var(--paper-muted); }
-.reviews .sec-head .lede { color: var(--paper-muted); }
-.rev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.rev { border: 1px solid rgba(21,23,26,.14); border-radius: var(--r-md); padding: clamp(24px, 3.4vw, 44px); display: grid; gap: 28px; align-content: space-between; transition: background-color 200ms var(--ease); }
-.rev:hover { background: #fff; }
-.rev blockquote { font-family: var(--font-serif); font-style: italic; font-size: calc(clamp(19px, 1.7vw, 23px) * var(--scale)); line-height: 1.42; letter-spacing: -.005em; }
-.rev blockquote::before { content: '«'; }
-.rev blockquote::after { content: '»'; }
-.rev-who b { display: block; font-size: calc(16px * var(--scale)); font-weight: 600; }
-.rev-who span { font-size: calc(14px * var(--scale)); color: var(--paper-muted); }
 
 /* contact */
 .contact { position: relative; overflow: hidden; }
@@ -387,7 +380,6 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
   .work-grid { grid-template-columns: 1fr; }
   .work:first-child { grid-column: auto; grid-template-columns: 1fr; }
   .work:first-child .work-shot { aspect-ratio: 16 / 10; min-height: 0; }
-  .rev-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   :root { --scale: .92; }
@@ -434,7 +426,6 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
       <li><a href="#services">Услуги</a></li>
       <li><a href="#cases">Кейсы</a></li>
       <li><a href="#work">Проекты</a></li>
-      <li><a href="#reviews">Отзывы</a></li>
       <li><a class="btn btn-accent btn-sm" href="#contact">Обсудить задачу</a></li>
     </ul>
   </div>
@@ -453,9 +444,9 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
         <a class="btn btn-ghost" href="#cases">Посмотреть кейсы</a>
       </div>
       <div class="hero-stats rv" style="--i:4">
-        <div class="stat"><b>3 ч</b><span>в день экономит один менеджер</span></div>
-        <div class="stat"><b>+25%</b><span>конверсия заявки в консультацию</span></div>
-        <div class="stat"><b>30 с</b><span>вместо 20 минут на обработку заявки</span></div>
+        <div class="stat"><b>5</b><span>проектов на GitHub — каждый можно открыть</span></div>
+        <div class="stat"><b>2–4 ч</b><span>уходит на полный цикл лендинга</span></div>
+        <div class="stat"><b>1–2 дня</b><span>от брифа до опубликованного сайта</span></div>
       </div>
     </div>
     <div class="portrait-wrap rv" style="--i:2">
@@ -511,7 +502,7 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
         <span class="eyebrow rv"><span class="idx">02</span>Услуги</span>
         <h2 class="rv" style="--i:1">Что я делаю</h2>
       </div>
-      <p class="lede rv" style="--i:2">Четыре направления, в которых автоматизация быстрее всего возвращает вложенное время и деньги.</p>
+      <p class="lede rv" style="--i:2">Пять направлений, в которых автоматизация быстрее всего возвращает вложенное время и деньги. По каждому — два пакета: «База» — создаём и передаём, «База+» — создаём и сопровождаем ежемесячно.</p>
     </div>
     <div class="svc-grid">
       <article class="svc rv" data-od-id="service-bots">
@@ -519,24 +510,35 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
         <h3>AI-ассистенты и чат-боты</h3>
         <p>Не просто «нажмите 1», а умные диалоговые системы на базе GPT, которые консультируют, квалифицируют лидов и передают в работу только горячих клиентов.</p>
         <div class="svc-tags"><span class="tag">OpenAI API</span><span class="tag">Telegram</span><span class="tag">WhatsApp</span></div>
+        <p class="svc-terms">Срок и цена — после брифа: объём зависит от числа сценариев и сервисов, к которым подключается бот.</p>
       </article>
       <article class="svc rv" style="--i:1" data-od-id="service-workflows">
         <div class="svc-top"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h6a3 3 0 0 1 3 3v6"/></svg></span></div>
         <h3>Сквозная автоматизация процессов</h3>
         <p>Связываю CRM, мессенджеры, почту и таблицы в единую экосистему. Заявка пришла → договор создался → счет ушел → менеджер уведомлен. Без участия человека.</p>
         <div class="svc-tags"><span class="tag">Make</span><span class="tag">n8n</span><span class="tag">Zapier</span></div>
+        <p class="svc-terms">Срок и цена — после аудита: считаем по количеству связанных сервисов и шагов процесса.</p>
       </article>
       <article class="svc rv" data-od-id="service-data">
         <div class="svc-top"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span></div>
         <h3>Работа с данными и документами</h3>
         <p>Автоматический парсинг сайтов, извлечение сущностей из PDF и фото, суммаризация звонков и встреч с помощью ИИ. Превращаю неструктурированный хаос в аккуратные таблицы.</p>
         <div class="svc-tags"><span class="tag">Python</span><span class="tag">LLM</span><span class="tag">Airtable</span></div>
+        <p class="svc-terms">Срок и цена — после брифа: зависит от числа источников и формата на выходе.</p>
       </article>
       <article class="svc rv" style="--i:1" data-od-id="service-tools">
         <div class="svc-top"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0 5.8 5.8l-3.2 3.2a4.5 4.5 0 0 1-5.8-5.8z"/><path d="M14.7 6.3L17 4a4.5 4.5 0 0 1 3 3l-2.3 2.3M9.3 17.7L7 20a4.5 4.5 0 0 1-3-3l2.3-2.3M17.5 11.5l3 3-6 6-3-3"/></svg></span></div>
         <h3>Внутренние AI-инструменты</h3>
         <p>Кастомные решения для команд: от генерации контента до анализа отчетов, встроенные прямо в ваши ежедневные рабочие процессы.</p>
         <div class="svc-tags"><span class="tag">Notion</span><span class="tag">Slack</span><span class="tag">Telegram</span><span class="tag">Supabase</span></div>
+        <p class="svc-terms">Срок и цена — после брифа: зависит от того, куда встраивается инструмент и сколько человек им пользуется.</p>
+      </article>
+      <article class="svc svc-wide rv" data-od-id="service-landing">
+        <div class="svc-top"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span></div>
+        <h3>Сайт или лендинг под ключ</h3>
+        <p>Одностраничный сайт с формой заявки, которая передаёт контакты в таблицу. Тексты, адаптив, публикация — за 1–2 дня. Это направление уже подтверждено проектами: примеры — ниже, в кейсах.</p>
+        <div class="svc-tags"><span class="tag">HTML · CSS · JS</span><span class="tag">Google Таблицы</span><span class="tag">GitHub Pages</span></div>
+        <p class="svc-terms"><b>1–2 дня · от 4 900 ₽.</b> Простой лендинг — 4 900 ₽, лендинг из 10 блоков с индивидуальным дизайном — 7 800 ₽.</p>
       </article>
     </div>
   </div>
@@ -569,46 +571,18 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
         <span class="eyebrow rv"><span class="idx">04</span>Кейсы</span>
         <h2 class="rv" style="--i:1">Избранные проекты</h2>
       </div>
-      <p class="lede rv" style="--i:2">Задача → решение → результат в цифрах. Схемы показывают, как данные перетекают из одной системы в другую.</p>
+      <p class="lede rv" style="--i:2">Задача → решение → результат. Здесь — проекты, которые можно открыть и проверить: каждый опубликован, код лежит на GitHub. Кейсы по чат-ботам и интеграциям появятся здесь после первых проектов.</p>
     </div>
 
-    <article class="case rv" data-od-id="case-ai-manager">
+    <article class="case rv" data-od-id="case-axiom">
       <div class="case-left">
-        <span class="eyebrow no-dot small">Онлайн-школа</span>
-        <h3>AI-менеджер для онлайн-школы</h3>
+        <span class="eyebrow no-dot small">Трейдинг-клуб</span>
+        <h3>Премиальный лендинг для Axiom Capital Club</h3>
         <dl class="case-kv">
-          <div><dt>Задача</dt><dd>Разгрузить менеджеров от ответов на типовые вопросы и квалификации лидов в Telegram.</dd></div>
-          <div><dt>Решение</dt><dd><b>OpenAI API + Make + CRM.</b> Бот отвечает на вопросы по программе, собирает контакты и передает в CRM только «теплых» лидов с кратким саммари диалога.</dd></div>
+          <div><dt>Задача</dt><dd>Презентационный сайт закрытого трейдинг-клуба: 10 блоков от главного экрана до FAQ, «дорогой» вид без типовых шаблонов. Заказ с FL.ru.</dd></div>
+          <div><dt>Решение</dt><dd><b>HTML, CSS и JS без сборки.</b> Тёмная палитра с золотом, заявки уходят в Google Таблицу — без CRM и сервера.</dd></div>
         </dl>
-      </div>
-      <div class="case-right">
-        <div class="diag">
-          <div class="diag-title">Схема процесса</div>
-          <div class="flow">
-            <span class="flow-chip">Telegram</span>
-            <svg class="flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            <span class="flow-chip ai">GPT: ответы и квалификация</span>
-            <svg class="flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            <span class="flow-chip">Make</span>
-            <svg class="flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            <span class="flow-chip out">CRM: теплый лид + саммари</span>
-          </div>
-        </div>
-        <div class="results">
-          <div class="result"><b>3 ч</b><span>в день на одного менеджера</span></div>
-          <div class="result"><b>+25%</b><span>конверсия из заявки в консультацию</span></div>
-        </div>
-      </div>
-    </article>
-
-    <article class="case rv" data-od-id="case-docs">
-      <div class="case-left">
-        <span class="eyebrow no-dot small">Агентство</span>
-        <h3>Автоматизация документооборота для агентства</h3>
-        <dl class="case-kv">
-          <div><dt>Задача</dt><dd>Убрать ручное создание договоров и счетов из заявок с сайта.</dd></div>
-          <div><dt>Решение</dt><dd>Связал форму на сайте, <b>Google Docs</b>, систему ЭДО и Telegram-уведомления.</dd></div>
-        </dl>
+        <a class="work-link" href="https://mat-veyt.github.io/axiom-capital-club-landing/" target="_blank" rel="noopener">Открыть сайт<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
       </div>
       <div class="case-right">
         <div class="diag">
@@ -616,45 +590,73 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
           <div class="flow">
             <span class="flow-chip">Форма на сайте</span>
             <svg class="flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            <span class="flow-chip">Google Docs: договор</span>
+            <span class="flow-chip ai">Google Apps Script</span>
             <svg class="flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            <span class="flow-chip">ЭДО: счет</span>
-            <svg class="flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            <span class="flow-chip out">Уведомление менеджеру</span>
+            <span class="flow-chip out">Google Таблица</span>
           </div>
         </div>
         <div class="results">
-          <div class="result"><b>30 с</b><span>на обработку заявки вместо 20 минут</span></div>
-          <div class="result"><b>0</b><span>ошибок из-за человеческого фактора</span></div>
+          <div class="result"><b>2 ч</b><span>на полный цикл проекта</span></div>
+          <div class="result"><b>10</b><span>блоков на одной странице</span></div>
+          <div class="result"><b>0 ₽</b><span>хостинг на GitHub Pages</span></div>
         </div>
       </div>
     </article>
 
-    <article class="case rv" data-od-id="case-parser">
+    <article class="case rv" data-od-id="case-aircarpet">
       <div class="case-left">
-        <span class="eyebrow no-dot small">Аналитика рынка</span>
-        <h3>AI-парсер и аналитик рынка</h3>
+        <span class="eyebrow no-dot small">Химчистка ковров</span>
+        <h3>Лендинг «Ковёр-самолёт» с заявкой и фото</h3>
         <dl class="case-kv">
-          <div><dt>Задача</dt><dd>Ежедневный мониторинг цен и описаний конкурентов на маркетплейсах.</dd></div>
-          <div><dt>Решение</dt><dd>Скрипт на <b>Python</b> собирает данные, а LLM структурирует их и формирует краткий отчет с инсайтами, который приходит в Slack каждое утро.</dd></div>
+          <div><dt>Задача</dt><dd>Адаптивный лендинг для химчистки ковров: снять страхи клиента — испортят ковёр, скрытые доплаты — и довести до заявки. Заказ с FL.ru.</dd></div>
+          <div><dt>Решение</dt><dd>Сравнение «до / после» на первом экране и блок «боли → решения». <b>Форма с загрузкой фото ковра:</b> менеджер сразу видит, с чем работать.</dd></div>
         </dl>
+        <a class="work-link" href="https://mat-veyt.github.io/aircarpet-landing/" target="_blank" rel="noopener">Открыть сайт<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
       </div>
       <div class="case-right">
         <div class="diag">
           <div class="diag-title">Схема процесса</div>
           <div class="flow">
-            <span class="flow-chip">Маркетплейсы</span>
+            <span class="flow-chip">Заявка и фото</span>
             <svg class="flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            <span class="flow-chip">Python: сбор цен</span>
+            <span class="flow-chip ai">Google Apps Script</span>
             <svg class="flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            <span class="flow-chip ai">LLM: структура и инсайты</span>
-            <svg class="flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            <span class="flow-chip out">Отчет в Slack</span>
+            <span class="flow-chip out">Таблица и Drive</span>
           </div>
         </div>
         <div class="results">
-          <div class="result"><b>Каждое утро</b><span>свежий отчет без ручной сборки таблиц</span></div>
-          <div class="result"><b>100%</b><span>автоматизация аналитики</span></div>
+          <div class="result"><b>1,5 ч</b><span>на полный цикл проекта</span></div>
+          <div class="result"><b>360–1440</b><span>пикселей: от телефона до ПК</span></div>
+          <div class="result"><b>8</b><span>скриншотов в README проекта</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="case rv" data-od-id="case-coach">
+      <div class="case-left">
+        <span class="eyebrow no-dot small">Психолог и коуч</span>
+        <h3>Лендинг для приёма записей на консультацию</h3>
+        <dl class="case-kv">
+          <div><dt>Задача</dt><dd>Современный одностраничный сайт для психолога и коуча. Заказ с FL.ru с коротким ТЗ — структуру предложил сам.</dd></div>
+          <div><dt>Решение</dt><dd>Метод, этапы, форматы работы и FAQ. <b>Заявка на бесплатную диагностику</b> уходит в Google Таблицу — без переписки в мессенджерах.</dd></div>
+        </dl>
+        <a class="work-link" href="https://mat-veyt.github.io/coach-landing/" target="_blank" rel="noopener">Открыть сайт<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </div>
+      <div class="case-right">
+        <div class="diag">
+          <div class="diag-title">Схема процесса</div>
+          <div class="flow">
+            <span class="flow-chip">Форма записи</span>
+            <svg class="flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <span class="flow-chip ai">Google Apps Script</span>
+            <svg class="flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <span class="flow-chip out">Google Таблица</span>
+          </div>
+        </div>
+        <div class="results">
+          <div class="result"><b>2,5 ч</b><span>на полный цикл проекта</span></div>
+          <div class="result"><b>7</b><span>скриншотов в README проекта</span></div>
+          <div class="result"><b>0 ₽</b><span>хостинг на GitHub Pages</span></div>
         </div>
       </div>
     </article>
@@ -698,16 +700,16 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
         <span class="eyebrow rv"><span class="idx">06</span>Примеры работ</span>
         <h2 class="rv" style="--i:1">Сайты, которые я собираю <em>вместе с AI</em></h2>
       </div>
-      <p class="lede rv" style="--i:2">Та же логика, что и в автоматизации: сначала задача бизнеса, потом решение. Лендинги на HTML, CSS и JS без сборки — быстрые, адаптивные, с формами, которые передают заявки туда, куда нужно.</p>
+      <p class="lede rv" style="--i:2">Все пять проектов опубликованы — нажмите «Открыть сайт», чтобы проверить. Код каждого лежит на <a href="https://github.com/Mat-Veyt" target="_blank" rel="noopener">GitHub</a> вместе с README и скриншотами.</p>
     </div>
     <div class="work-grid">
       <article class="work rv" data-od-id="work-axiom">
         <div class="work-shot"><img src="assets/work/axiom.jpg" alt="Первый экран лендинга Axiom Capital Club" width="1200" height="750"></div>
         <div class="work-body">
-          <div class="work-meta"><span class="work-status offline">Код на GitHub</span><span>HTML · CSS · JS</span><span>Заявки в Google Sheets</span></div>
+          <div class="work-meta"><span class="work-status">Сайт на GitHub Pages</span><span>HTML · CSS · JS</span><span>Заявки в Google Sheets</span></div>
           <h3>Axiom Capital Club</h3>
           <p>Премиальный лендинг закрытого инвестсообщества. Статическая страница с приемом заявок в Google Sheets — без CRM и backend.</p>
-          <a class="work-link" href="https://github.com/Mat-Veyt/axiom-capital-club-landing" target="_blank" rel="noopener">Открыть репозиторий<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <a class="work-link" href="https://mat-veyt.github.io/axiom-capital-club-landing/" target="_blank" rel="noopener">Открыть сайт<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
       <article class="work rv" data-od-id="work-yazz">
@@ -740,10 +742,10 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
       <article class="work rv" style="--i:3" data-od-id="work-aircarpet">
         <div class="work-shot"><img src="assets/work/aircarpet.jpg" alt="Первый экран лендинга «Ковёр-самолёт»" width="1200" height="750" loading="lazy"></div>
         <div class="work-body">
-          <div class="work-meta"><span class="work-status offline">Код на GitHub</span><span>Химчистка ковров</span><span>Расчет стоимости</span></div>
+          <div class="work-meta"><span class="work-status">Сайт на GitHub Pages</span><span>Химчистка ковров</span><span>Заявки в Google Sheets</span></div>
           <h3>«Ковёр-самолёт»</h3>
-          <p>Лендинг химчистки ковров с выездом за 24 часа: калькулятор стоимости и кейсы «до / после».</p>
-          <a class="work-link" href="https://github.com/Mat-Veyt/aircarpet-landing" target="_blank" rel="noopener">Открыть репозиторий<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <p>Лендинг химчистки ковров с выездом за 24 часа: кейсы «до / после» и форма заявки с загрузкой фото ковра.</p>
+          <a class="work-link" href="https://mat-veyt.github.io/aircarpet-landing/" target="_blank" rel="noopener">Открыть сайт<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
     </div>
@@ -806,44 +808,21 @@ h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 
   </div>
 </section>
 
-<!-- ─── REVIEWS ─── -->
-<section class="sec reviews" id="reviews" data-od-id="reviews">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="eyebrow rv"><span class="idx">09</span>Отзывы</span>
-        <h2 class="rv" style="--i:1">Что говорят клиенты</h2>
-      </div>
-    </div>
-    <div class="rev-grid">
-      <article class="rev rv">
-        <blockquote>Раньше мы тратили по 2 часа в день на перенос данных из заявок в таблицу и CRM. После внедрения системы всё летает само. Но главное — ИИ-ассистент теперь сам квалифицирует лидов, и мои менеджеры звонят только тем, кто реально готов купить. Это окупилось за первую неделю.</blockquote>
-        <div class="rev-who"><b>Алексей К.</b><span>Основатель маркетингового агентства</span></div>
-      </article>
-      <article class="rev rv" style="--i:1">
-        <blockquote>Искала не просто технаря, а человека, который поймет логику моей воронки. Результат превзошел ожидания: бот не просто отвечает по шаблону, он реально общается с учениками, и ощущение от взаимодействия с нашей школой стало совершенно другим, более премиальным.</blockquote>
-        <div class="rev-who"><b>Елена В.</b><span>Продюсер онлайн-курсов</span></div>
-      </article>
-    </div>
-  </div>
-</section>
-
 <!-- ─── CONTACT ─── -->
 <section class="sec contact" id="contact" data-od-id="contact">
   <div class="wrap contact-grid">
     <div>
-      <span class="eyebrow rv"><span class="idx">10</span>Контакты</span>
+      <span class="eyebrow rv"><span class="idx">09</span>Контакты</span>
       <h2 class="rv" style="margin: 18px 0 0; --i:1">Хотите, чтобы бизнес работал <em>быстрее, умнее</em> и без рутины?</h2>
     </div>
     <div>
       <p class="lede rv" style="--i:2; margin-bottom: 30px">Давайте обсудим. Помогу с аудитом, проектированием логики и реализацией — от первой идеи до работающей системы.</p>
       <div class="hero-actions rv" style="--i:3">
-        <a class="btn btn-accent" href="https://t.me/your_username" target="_blank" rel="noopener">Написать в Telegram<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-ghost" href="mailto:your@email.com?subject=Бесплатный%2015-минутный%20аудит">Записаться на бесплатный 15-минутный аудит</a>
+        <a class="btn btn-accent" href="mailto:ysmatvey@gmail.com?subject=%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20%D0%BF%D0%BE%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8">Написать письмо<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="https://github.com/Mat-Veyt" target="_blank" rel="noopener">Смотреть проекты на GitHub</a>
       </div>
       <div class="rv" style="--i:4; margin-top: 18px">
-        <a class="contact-line" href="https://t.me/your_username" target="_blank" rel="noopener"><span>Telegram<b>@your_username</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-        <a class="contact-line" href="mailto:your@email.com"><span>Email<b>your@email.com</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <a class="contact-line" href="mailto:ysmatvey@gmail.com"><span>Email<b>ysmatvey@gmail.com</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         <a class="contact-line" href="https://github.com/Mat-Veyt" target="_blank" rel="noopener"><span>GitHub<b>github.com/Mat-Veyt</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
       </div>
     </div>
